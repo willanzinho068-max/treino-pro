@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.treinopro.app",
+  "appName": "Treino Pro",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

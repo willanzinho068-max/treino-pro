@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b16"><meta name="description" content="Treino Pro: acompanhe sua evolução no Free Fire pelo mobilador.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Treino Pro — Evolua no mobilador</title></head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">TP</div><div><b>TREINO PRO</b><small>PLAYER DEVELOPMENT</small></div></div>
+ <nav id="nav">
+  <button class="nav-btn active" data-page="dashboard">◈ <span>Visão geral</span></button>
+  <button class="nav-btn" data-page="training">◎ <span>Treinamento</span></button>
+  <button class="nav-btn" data-page="missions">⚑ <span>Missões</span></button>
+  <button class="nav-btn" data-page="achievements">✦ <span>Conquistas</span></button>
+  <button class="nav-btn" data-page="calendar">▦ <span>Calendário</span></button>
+  <button class="nav-btn" data-page="statistics">⌁ <span>Estatísticas</span></button>
+  <button class="nav-btn" data-page="profile">◉ <span>Meu perfil</span></button>
+  <button class="nav-btn" data-page="settings">⚙ <span>Configurações</span></button>
+ </nav>
+ <div class="side-bottom"><span class="live-dot"></span> Seus dados ficam neste aparelho</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><small id="eyebrow">PAINEL DO JOGADOR</small><h1 id="pageTitle">Visão geral</h1></div><div class="top-actions"><button class="icon-btn" id="soundToggle" title="Som">♫</button><button class="avatar" id="profileShortcut">P</button></div></header>
+ <div id="toast" class="toast" role="status"></div>
+ <section class="page active" id="page-dashboard">
+  <div class="welcome"><div><span class="pill">● SEU CENTRO DE EVOLUÇÃO</span><h2>Consistência vence.<br><em>Treine com intenção.</em></h2><p>Seu foco principal: Free Fire no mobilador (teclado e mouse).</p></div><div class="welcome-art"><div class="target">✦</div><div class="orbit o1"></div><div class="orbit o2"></div></div></div>
+  <div class="metric-grid">
+   <article class="metric"><small>NÍVEL ATUAL</small><div class="metric-value" id="dashLevel">1</div><div class="muted" id="dashXP">0 / 100 XP</div><div class="bar"><i id="dashXPBar"></i></div></article>
+   <article class="metric"><small>TEMPO TREINADO</small><div class="metric-value" id="dashTime">0h 00m</div><div class="muted">Total acumulado</div></article>
+   <article class="metric"><small>SESSÕES</small><div class="metric-value" id="dashSessions">0</div><div class="muted">Treinos registrados</div></article>
+   <article class="metric"><small>SEQUÊNCIA</small><div class="metric-value" id="dashStreak">0 dias</div><div class="muted">Dias consecutivos ativos</div></article>
+  </div>
+  <div class="two-col">
+   <article class="panel"><div class="panel-head"><div><small>ATIVIDADE PRINCIPAL</small><h3>Treino de mobilador</h3></div><span class="tag blue">PRIORIDADE</span></div><div class="focus-row"><div class="focus-icon">⌖</div><div class="grow"><b>Free Fire · Mobilador</b><small>Teclado + mouse</small></div><b id="ffToday">0 / 40 min</b></div><div class="bar big"><i id="ffBar"></i></div><button class="primary full" data-goto="training">Começar treinamento <span>→</span></button></article>
+   <article class="panel"><div class="panel-head"><div><small>OBJETIVO COMPLEMENTAR</small><h3>Digitação</h3></div><span class="tag purple">HABILIDADE</span></div><div class="focus-row"><div class="focus-icon purple-bg">⌨</div><div class="grow"><b>Prática de digitação</b><small>Registre o tempo do seu site de treino</small></div><b id="typeToday">0 / 20 min</b></div><div class="bar big"><i id="typeBar"></i></div><p class="muted tiny">A digitação é acompanhada separadamente; o app não substitui seu site de prática.</p></article>
+  </div>
+  <div class="two-col">
+   <article class="panel"><div class="panel-head"><div><small>PROGRESSO RECENTE</small><h3>Últimos 7 dias</h3></div><button class="text-btn" data-goto="statistics">Ver tudo →</button></div><div id="weekChart" class="chart"></div></article>
+   <article class="panel"><div class="panel-head"><div><small>PRÓXIMOS PASSOS</small><h3>Missões de hoje</h3></div><button class="text-btn" data-goto="missions">Ver missões →</button></div><div id="dashMissions"></div></article>
+  </div>
+ </section>
+ <section class="page" id="page-training">
+  <div class="section-intro"><span class="pill">SESSÃO DE TREINO</span><h2>Treine com propósito.</h2><p>Use o cronômetro durante a prática ou registre uma sessão que já aconteceu.</p></div>
+  <div class="two-col training-grid">
+   <article class="panel timer-panel"><small>CRONÔMETRO</small><label for="activity">Atividade</label><select id="activity"><option>Free Fire · Mobilador</option><option>Digitação</option><option>Outra atividade</option></select>
+    <div class="timer-display" id="timer">00:00:00</div><div class="timer-status" id="timerStatus">PRONTO PARA COMEÇAR</div>
+    <div class="timer-controls"><button class="primary" id="startBtn">▶ Iniciar</button><button class="secondary" id="pauseBtn" disabled>Ⅱ Pausar</button><button class="finish" id="finishBtn" disabled>■ Finalizar</button></div>
+    <p class="muted tiny center">O cronômetro conta enquanto esta tela estiver aberta. Se sair, finalize ou registre manualmente.</p>
+   </article>
+   <article class="panel"><small>REGISTRO MANUAL</small><h3>Adicionar sessão anterior</h3><form id="manualForm" class="stack">
+    <label>Atividade<select id="manualActivity"><option>Free Fire · Mobilador</option><option>Digitação</option><option>Outra atividade</option></select></label>
+    <div class="form-row"><label>Tempo (minutos)<input id="manualMinutes" type="number" min="1" max="1440" placeholder="30" required></label><label>Data<input id="manualDate" type="date" required></label></div>
+    <label>O que você praticou? (opcional)<textarea id="manualNote" rows="3" maxlength="180" placeholder="Ex.: movimentação, mira, troca de armas..."></textarea></label>
+    <button class="primary" type="submit">＋ Salvar sessão</button>
+   </form></article>
+  </div>
+  <article class="panel"><div class="panel-head"><div><small>ROTINA RECOMENDADA</small><h3>Blocos de prática para mobilador</h3></div><span class="tag blue">EDITÁVEL</span></div><div class="routine-grid">
+   <div class="routine"><b>01 · Aquecimento</b><strong>5–10 min</strong><p>Familiarize-se com controles e movimentos sem pressa.</p></div>
+   <div class="routine"><b>02 · Precisão e mira</b><strong>10–15 min</strong><p>Pratique controle, acompanhamento de alvo e consistência.</p></div>
+   <div class="routine"><b>03 · Movimento</b><strong>10–15 min</strong><p>Trabalhe deslocamento, posicionamento e coordenação.</p></div>
+   <div class="routine"><b>04 · Partidas e revisão</b><strong>10–20 min</strong><p>Jogue partidas e anote um ponto para melhorar.</p></div>
+  </div><p class="muted tiny">Sugestão flexível, não uma obrigação. Faça pausas e ajuste o volume à sua rotina.</p></article>
+  <article class="panel"><div class="panel-head"><div><small>HISTÓRICO</small><h3>Suas sessões</h3></div><select id="historyFilter"><option value="all">Todas</option><option>Free Fire · Mobilador</option><option>Digitação</option><option>Outra atividade</option></select></div><div id="sessionList" class="session-list"></div></article>
+ </section>
+ <section class="page" id="page-missions"><div class="section-intro"><span class="pill">DESAFIOS E CONSISTÊNCIA</span><h2>Missões</h2><p>Complete objetivos reais. Cada missão só recompensa uma vez por período.</p></div><div class="tabs"><button class="tab active" data-missiontab="daily">Diárias</button><button class="tab" data-missiontab="weekly">Semanais</button><button class="tab" data-missiontab="special">Especiais</button></div><div id="missionList" class="mission-grid"></div></section>
+ <section class="page" id="page-achievements"><div class="section-intro"><span class="pill">MARCOS DA JORNADA</span><h2>Conquistas</h2><p>Medalhas liberadas conforme seus registros reais.</p></div><div id="achievementGrid" class="achievement-grid"></div></section>
+ <section class="page" id="page-calendar"><div class="section-intro"><span class="pill">CONSTÂNCIA</span><h2>Calendário</h2><p>Veja seus dias ativos e o volume registrado.</p></div><article class="panel"><div class="calendar-head"><button class="secondary" id="prevMonth">←</button><h3 id="monthLabel"></h3><button class="secondary" id="nextMonth">→</button></div><div class="calendar" id="calendar"></div><div class="legend"><span class="legend-dot"></span> Dia com treino <span class="legend-dot today-dot"></span> Hoje</div><div id="selectedDay" class="selected-day"></div></article></section>
+ <section class="page" id="page-statistics"><div class="section-intro"><span class="pill">ANÁLISE DE DESEMPENHO</span><h2>Estatísticas</h2><p>Entenda sua consistência ao longo do tempo.</p></div><div class="metric-grid"><article class="metric"><small>TOTAL GERAL</small><div class="metric-value" id="statTotal">0h</div></article><article class="metric"><small>MÉDIA POR SESSÃO</small><div class="metric-value" id="statAverage">0 min</div></article><article class="metric"><small>DIAS ATIVOS</small><div class="metric-value" id="statDays">0</div></article><article class="metric"><small>MELHOR SEQUÊNCIA</small><div class="metric-value" id="statBest">0 dias</div></article></div><article class="panel"><div class="panel-head"><div><small>VOLUME DE TREINO</small><h3>Últimos 30 dias</h3></div></div><div id="monthChart" class="chart tall"></div></article><div class="two-col"><article class="panel"><small>DISTRIBUIÇÃO</small><h3>Tempo por atividade</h3><div id="activityBreakdown"></div></article><article class="panel"><small>EVOLUÇÃO</small><h3>Resumo pessoal</h3><div id="insights"></div></article></div></section>
+ <section class="page" id="page-profile"><div class="section-intro"><span class="pill">IDENTIDADE DO JOGADOR</span><h2>Meu perfil</h2><p>Seu progresso em um só lugar.</p></div><article class="profile-card"><div class="profile-avatar">P</div><div class="grow"><small>JOGADOR</small><h2 id="profileName">Player</h2><p class="muted">Especialização: Free Fire · Mobilador</p></div><button class="secondary" id="editName">Editar nome</button></article><div class="metric-grid"><article class="metric"><small>NÍVEL</small><div class="metric-value" id="profileLevel">1</div></article><article class="metric"><small>XP TOTAL</small><div class="metric-value" id="profileXP">0</div></article><article class="metric"><small>HORAS DE TREINO</small><div class="metric-value" id="profileHours">0</div></article><article class="metric"><small>CONQUISTAS</small><div class="metric-value" id="profileBadges">0</div></article></div><article class="panel"><small>PRÓXIMO NÍVEL</small><div class="level-row"><b id="nextLevel">Nível 2</b><span id="nextXP">0 / 100 XP</span></div><div class="bar big"><i id="profileXPBar"></i></div></article></section>
+ <section class="page" id="page-settings"><div class="section-intro"><span class="pill">PERSONALIZAÇÃO</span><h2>Configurações</h2><p>O aplicativo funciona offline e guarda seus dados neste dispositivo.</p></div><div class="two-col"><article class="panel"><small>METAS DIÁRIAS</small><h3>Defina seu ritmo</h3><form id="goalsForm" class="stack"><label>Free Fire · Mobilador (min)<input id="goalFF" type="number" min="0" max="600"></label><label>Digitação (min)<input id="goalType" type="number" min="0" max="600"></label><button class="primary">Salvar metas</button></form></article><article class="panel"><small>APARÊNCIA E SOM</small><h3>Preferências</h3><label class="switch-row">Efeitos sonoros <input type="checkbox" id="soundEnabled"></label><label class="switch-row">Animações da interface <input type="checkbox" id="motionEnabled" checked></label><label class="switch-row">Vibração (quando suportada) <input type="checkbox" id="vibrationEnabled"></label><button class="secondary full" id="previewSound">▶ Testar som</button><p class="muted tiny">O som começa após sua interação. Não há áudio externo ou música protegida.</p></article></div>
+ <article class="panel"><small>SEUS DADOS</small><h3>Backup e restauração</h3><p class="muted">Exporte uma cópia para guardar. Importar substitui os dados atuais, após confirmação.</p><div class="button-row"><button class="primary" id="exportBtn">↓ Exportar backup</button><label class="file-button">↑ Importar backup<input type="file" id="importFile" accept="application/json"></label><button class="danger" id="resetBtn">Apagar meus dados</button></div></article>
+ <article class="panel"><small>SOBRE</small><h3>Treino Pro</h3><p class="muted">Versão 1.0 · Aplicativo pessoal de acompanhamento de treino.</p><p class="tiny muted">O app registra e organiza sua prática; não mede automaticamente sua habilidade dentro do Free Fire nem detecta partidas. Registre as sessões manualmente ou use o cronômetro.</p></article>
+ </section>
+ <footer>Treino Pro <span>•</span> Evolução construída treino após treino</footer>
+</main></div>
+<script src="app.js"></script></body></html>
