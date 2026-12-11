@@ -18,6 +18,17 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v4
 
+      - name: Mostrar arquivos recebidos
+        run: |
+          echo "BRANCH:"
+          git branch --show-current
+          echo "PASTA ATUAL:"
+          pwd
+          echo "ARQUIVOS:"
+          ls -la
+          echo "PROCURANDO CONFIG:"
+          find . -name "capacitor.config.json"
+
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
@@ -36,9 +47,7 @@ jobs:
 
       - name: Preparar Android
         run: |
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
+          npx cap add android
           npx cap sync android
 
       - name: Compilar APK
